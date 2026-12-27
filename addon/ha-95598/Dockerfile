@@ -1,4 +1,5 @@
-FROM python:3.12.11-slim-bookworm
+# syntax=docker/dockerfile:1
+FROM python:3.15-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -10,68 +11,72 @@ ENV BROWSER_HEADLESS=true
 ENV BROWSER_DISABLE_SANDBOX=false
 
 ARG BUILD_VERSION=dev
-ARG APT_MIRROR=mirrors.tuna.tsinghua.edu.cn
-ARG APT_SCHEME=https
-ARG APT_FALLBACK_MIRROR=deb.debian.org
-ARG APT_FALLBACK_SCHEME=https
-ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-ARG PIP_FALLBACK_INDEX_URL=https://pypi.org/simple
+ARG PIP_INDEX_URL=https://mirrors.cernet.edu.cn/pypi/web/simple
 ENV VERSION=${BUILD_VERSION}
 
 WORKDIR /app
 
-RUN set -eux; \
-    rewrite_sources() { \
-        src="$1"; \
-        dst="$2"; \
-        if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
-            sed -i "s|$src|$dst|g" /etc/apt/sources.list.d/debian.sources; \
-        fi; \
-        if [ -f /etc/apt/sources.list ]; then \
-            sed -i "s|$src|$dst|g" /etc/apt/sources.list; \
-        fi; \
-    }; \
-    primary_src="http://deb.debian.org"; \
-    primary_security_src="http://security.debian.org"; \
-    primary_dst="${APT_SCHEME}://${APT_MIRROR}"; \
-    fallback_dst="${APT_FALLBACK_SCHEME}://${APT_FALLBACK_MIRROR}"; \
-    rewrite_sources "$primary_src" "$primary_dst"; \
-    rewrite_sources "$primary_security_src" "$primary_dst"; \
-    if ! (apt-get --allow-releaseinfo-change update && apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk gosu tzdata); then \
-        echo "Primary apt mirror failed, falling back to ${fallback_dst}" >&2; \
-        rewrite_sources "$primary_dst" "$fallback_dst"; \
-        apt-get --allow-releaseinfo-change update; \
-        apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk gosu tzdata; \
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    set -eux; \
+    rm -f /etc/apt/apt.conf.d/docker-clean; \
+    if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
+        printf '%s' 'Types: deb
+URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
+Suites: trixie trixie-updates trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb-src
+URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
+Suites: trixie trixie-updates trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb-src
+URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+' > /etc/apt/sources.list.d/debian.sources; \
+        : > /etc/apt/sources.list; \
+    else \
+        printf '%s' 'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware
+deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware
+deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware
+deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware
+deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware
+deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware
+' > /etc/apt/sources.list; \
     fi; \
+    apt-get --allow-releaseinfo-change update; \
+    apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk gosu tzdata; \
     ln -snf /usr/share/zoneinfo/$TZ /etc/localtime; \
     echo $TZ > /etc/timezone; \
-    dpkg-reconfigure --frontend noninteractive tzdata; \
-    rm -rf /var/lib/apt/lists/*; \
-    apt-get clean
+    dpkg-reconfigure --frontend noninteractive tzdata
 
 COPY rootfs/app/requirements.txt /tmp/requirements.txt
 
-RUN cd /tmp \
-    && set -eu; \
-    install_requirements() { \
-        PIP_ROOT_USER_ACTION=ignore pip install \
+RUN --mount=type=cache,target=/root/.cache/pip \
+    cd /tmp \
+    && set -eu \
+    && pip config set global.index-url "${PIP_INDEX_URL}" \
+    && PIP_ROOT_USER_ACTION=ignore pip install \
         --disable-pip-version-check \
-        --no-cache-dir \
         --retries 10 \
         --timeout 120 \
-        --index-url "$1" \
-        -r requirements.txt; \
-    }; \
-    if ! install_requirements "${PIP_INDEX_URL}"; then \
-        echo "Primary pip index failed, falling back to ${PIP_FALLBACK_INDEX_URL}" >&2; \
-        install_requirements "${PIP_FALLBACK_INDEX_URL}"; \
-    fi; \
-    rm -rf /tmp/*; \
-    find /usr/local/lib/python3.12/site-packages -type d \( -name __pycache__ -o -name test -o -name tests \) -prune -exec rm -rf '{}' +; \
-    find /usr/local/lib/python3.12/site-packages -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete; \
-    pip cache purge; \
-    rm -rf /var/lib/apt/lists/*; \
-    rm -rf /var/log/*
+        -r requirements.txt \
+    && rm -f requirements.txt \
+    && find /usr/local/lib/python3.15/site-packages -type d \( -name __pycache__ -o -name test -o -name tests \) -prune -exec rm -rf '{}' + \
+    && find /usr/local/lib/python3.15/site-packages -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 
 ENV LANG=C.UTF-8
 

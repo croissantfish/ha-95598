@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![GHCR](https://img.shields.io/badge/image-ghcr.io%2Frenxiaoyaoo%2Fha--95598-2496ED.svg)](https://github.com/renxiaoyaoo/ha-95598/pkgs/container/ha-95598)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-MQTT%20Discovery-41BDF5.svg)](#home-assistant)
-[![Python](https://img.shields.io/badge/python-3.12-3776AB.svg)](Dockerfile)
+[![Python](https://img.shields.io/badge/python-3.15-3776AB.svg)](Dockerfile)
 [![Docker Compose](https://img.shields.io/badge/deploy-Docker%20Compose-2496ED.svg)](docker-compose.image.yml)
 [![Platforms](https://img.shields.io/badge/platform-amd64%20%7C%20arm64-555.svg)](.github/workflows/docker-publish.yml)
 [![Data](https://img.shields.io/badge/storage-SQLite-003B57.svg)](#数据和文件)
