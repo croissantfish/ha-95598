@@ -1,0 +1,100 @@
+configuration:
+  account:
+    name: 95598 account
+    description: Primary State Grid 95598 account. The credential pool takes precedence when configured.
+  password:
+    name: 95598 password
+    description: Password for the primary 95598 account.
+  login_credentials:
+    name: Login credential pool
+    description: Optional 95598 credentials tried in sequence after login failures. Every account must have access to the same set of customer IDs.
+  ignore_user_id:
+    name: Ignored customer IDs
+    description: Optional customer IDs to exclude from synchronization. Separate multiple IDs with commas.
+  mqtt_host:
+    name: MQTT host
+    description: Hostname or IP address of the MQTT broker. Use core-mosquitto for the official Mosquitto add-on.
+  mqtt_port:
+    name: MQTT port
+    description: MQTT broker port. Defaults to 1883.
+  mqtt_username:
+    name: MQTT username
+    description: Username for MQTT authentication. Leave empty when authentication is disabled.
+  mqtt_password:
+    name: MQTT password
+    description: Password for MQTT authentication. Leave empty when authentication is disabled.
+  mqtt_publish_timeout_seconds:
+    name: MQTT publish timeout
+    description: Maximum time to publish one MQTT message. Defaults to 10 seconds and accepts 1–60 seconds.
+  job_start_time:
+    name: First daily sync time
+    description: Approximate start time of the first daily sync in HH:MM format. Defaults to 07:00 in the Asia/Shanghai timezone.
+  job_times:
+    name: Daily sync count
+    description: Number of automatic syncs per day. Defaults to 2 and accepts 1–10. Runs are distributed around the first sync time.
+  fetch_on_startup:
+    name: Sync on startup
+    description: Log in and fetch data immediately after the add-on starts. Disabled by default to reduce logins caused by restarts.
+  retry_times_limit:
+    name: Sync retry limit
+    description: Maximum retries after a failed sync. Defaults to 3 and accepts 1–10.
+  retry_wait_time_offset_unit:
+    name: Base wait after page actions
+    description: Base wait after each page action. Defaults to 5 seconds and accepts 2–30 seconds. Increase it for slow page loads and restart the add-on after saving.
+  republish_interval_minutes:
+    name: MQTT state republish interval
+    description: Interval for republishing cached states. Defaults to 0, which disables republishing. Accepts 0–1440 minutes.
+  fetch_attempt_timeout_minutes:
+    name: Fetch attempt timeout
+    description: Maximum duration of one complete fetch attempt. Defaults to 30 minutes and accepts 5–120 minutes.
+  daily_usage_window_days:
+    name: Daily usage sync window
+    description: Number of recent days of daily usage to synchronize. Choose 7 or 30 days. Defaults to 7.
+  publish_tou_detail_sensors:
+    name: Publish time-of-use detail sensors
+    description: Publish additional valley, flat, peak, and sharp-peak detail entities. Disabled by default.
+  tou_price_config:
+    name: Electricity price config path
+    description: Price configuration used to estimate charges. Defaults to config/tou_price_config.json. Adjust the example prices for your region.
+  notifier:
+    name: Notifier
+    description: Choose none or telegram. Defaults to none. Telegram can deliver login QR codes and data alerts.
+  tg_bot_token:
+    name: Telegram bot token
+    description: Access token for the Telegram bot when the notifier is set to telegram.
+  tg_chat_id:
+    name: Telegram chat ID
+    description: Telegram user, group, or channel ID that receives notifications.
+  tg_api_base_url:
+    name: Telegram API base URL
+    description: Telegram API or reverse-proxy URL. Defaults to https://api.telegram.org.
+  stale_data_alert_days:
+    name: Stale data alert threshold
+    description: Send an alert when the latest daily usage is this many days behind. Defaults to 2 and accepts 1–30 days.
+  history_gap_alert_days:
+    name: History gap check window
+    description: Check this many recent days for missing daily usage history. Defaults to 30 and accepts 2–365 days.
+  captcha_point_click_max_refreshes:
+    name: Point-click CAPTCHA refresh limit
+    description: Maximum automatic refreshes after low-confidence or failed point-click CAPTCHA attempts. Defaults to 4 and accepts 0–10.
+  login_fallback:
+    name: Login fallback
+    description: Fallback after password login or automatic CAPTCHA fails. Choose qrcode or none. Defaults to qrcode.
+  allow_qr_fallback_after_rk001:
+    name: Allow QR fallback after RK001
+    description: Allow QR login during the RK001 cooldown. Disabled by default. Enable temporarily only when ready to scan.
+  qr_code_login_wait_count:
+    name: QR login wait count
+    description: Maximum polling attempts for each QR code at 10-second intervals. Defaults to 7 and accepts 1–60.
+  qr_code_login_refresh_limit:
+    name: QR code refresh limit
+    description: Maximum automatic refreshes after a QR code expires or times out. Defaults to 1 and accepts 0–5.
+  trace_retention_days:
+    name: Page trace retention
+    description: Days to retain screenshots, error snapshots, and CAPTCHA debug images. Defaults to 7 and accepts 1–30.
+  page_trace_mode:
+    name: Page trace mode
+    description: Choose errors for failure snapshots, all for every key step, or off to disable tracing. Defaults to errors.
+  browser_profile_cache_max_mb:
+    name: Browser profile cache limit
+    description: Chromium profile cache limit in MB. Defaults to 128 and accepts 0–1024. Set 0 to disable cleanup. Cookies and login state are preserved.

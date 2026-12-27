@@ -20,6 +20,7 @@
 - `job_start_time`：每天第一轮同步开始时间，使用容器的 `Asia/Shanghai` 时区（UTC+8）。
 - `job_times`：每天同步次数。
 - `fetch_on_startup`：启动应用时是否立即同步；默认关闭，避免容器重启造成额外登录。
+- `retry_wait_time_offset_unit`：每次页面操作后的基础等待秒数，默认 `5`，可配置 `2`–`30` 秒。网站加载较慢时可调大，保存后重启应用生效。
 - `daily_usage_window_days`：每次同步最近 `7` 或 `30` 天日用电数据。
 - `publish_tou_detail_sensors`：是否额外发布谷、平、峰、尖分时细项实体。
 - `tou_price_config`：电价配置文件路径。默认 `config/tou_price_config.json`。

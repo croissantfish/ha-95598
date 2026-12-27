@@ -1,0 +1,100 @@
+configuration:
+  account:
+    name: 95598 登录账号
+    description: 用于登录国家电网 95598 的主要账号。配置登录凭据池后会优先使用凭据池。
+  password:
+    name: 95598 登录密码
+    description: 主要 95598 账号对应的登录密码。
+  login_credentials:
+    name: 登录凭据池
+    description: 可选的多个 95598 登录凭据，登录失败时依次轮换。各账号应能查看同一批户号，避免数据混用。
+  ignore_user_id:
+    name: 忽略的用电户号
+    description: 可选。填写不需要同步的户号，多个户号使用英文逗号分隔。
+  mqtt_host:
+    name: MQTT 服务器地址
+    description: MQTT Broker 的主机名或 IP 地址。官方 Mosquitto 应用通常填写 core-mosquitto。
+  mqtt_port:
+    name: MQTT 端口
+    description: MQTT Broker 的监听端口，默认 1883。
+  mqtt_username:
+    name: MQTT 用户名
+    description: MQTT Broker 开启认证时填写，否则留空。
+  mqtt_password:
+    name: MQTT 密码
+    description: MQTT 用户名对应的密码，未启用认证时留空。
+  mqtt_publish_timeout_seconds:
+    name: MQTT 发布超时时间
+    description: 单条 MQTT 消息的最长发布等待时间，默认 10 秒，可设置 1–60 秒。
+  job_start_time:
+    name: 每日首次同步时间
+    description: 每天第一轮同步的大致开始时间，格式为 HH:MM，默认 07:00，使用 Asia/Shanghai 时区。
+  job_times:
+    name: 每日同步次数
+    description: 每天自动同步的次数，默认 2 次，可设置 1–10 次。多次同步会围绕首次同步时间错开运行。
+  fetch_on_startup:
+    name: 启动时立即同步
+    description: 应用启动后是否立即登录并抓取数据。默认关闭，以减少应用重启引起的额外登录。
+  retry_times_limit:
+    name: 同步失败重试次数
+    description: 单次同步失败后的最大重试次数，默认 3 次，可设置 1–10 次。
+  retry_wait_time_offset_unit:
+    name: 页面操作基础等待时间
+    description: 每次页面操作后的基础等待秒数，默认 5 秒，可设置 2–30 秒。网站加载较慢时可调大，保存后重启应用生效。
+  republish_interval_minutes:
+    name: MQTT 状态重发间隔
+    description: 定期重新发布缓存状态的间隔分钟数，默认 0 表示关闭，可设置 0–1440 分钟。
+  fetch_attempt_timeout_minutes:
+    name: 单次抓取超时时间
+    description: 单次完整抓取的最长运行时间，默认 30 分钟，可设置 5–120 分钟。超时后会结束本次尝试并按配置重试。
+  daily_usage_window_days:
+    name: 日用电同步范围
+    description: 每次同步的最近日用电数据范围，默认 7 天，也可选择 30 天。
+  publish_tou_detail_sensors:
+    name: 发布分时用电细项实体
+    description: 是否额外发布谷、平、峰、尖分时细项实体，默认关闭。
+  tou_price_config:
+    name: 电价配置文件路径
+    description: 用于估算电费的配置文件路径，默认 config/tou_price_config.json。内置电价仅为示例，请按当地电价调整。
+  notifier:
+    name: 通知方式
+    description: 可选 none 或 telegram，默认 none。启用 Telegram 后可接收登录二维码和数据异常告警。
+  tg_bot_token:
+    name: Telegram Bot Token
+    description: 通知方式设为 telegram 时填写 Telegram 机器人的访问令牌。
+  tg_chat_id:
+    name: Telegram 聊天 ID
+    description: 接收通知的 Telegram 用户、群组或频道 ID。
+  tg_api_base_url:
+    name: Telegram API 地址
+    description: Telegram API 或反向代理地址，默认 https://api.telegram.org。
+  stale_data_alert_days:
+    name: 数据停更告警阈值
+    description: 最新日用电数据落后多少天后发送告警，默认 2 天，可设置 1–30 天。仅在启用通知器时生效。
+  history_gap_alert_days:
+    name: 历史缺口检查范围
+    description: 检查最近多少天内的日用电历史缺口，默认 30 天，可设置 2–365 天。仅在启用通知器时告警。
+  captcha_point_click_max_refreshes:
+    name: 点选验证码最大刷新次数
+    description: 点选验证码置信度较低或识别失败后的最大自动刷新次数，默认 4 次，可设置 0–10 次。
+  login_fallback:
+    name: 登录失败兜底方式
+    description: 密码登录失败或验证码无法自动通过时的处理方式。qrcode 使用二维码登录，none 不启用兜底，默认 qrcode。
+  allow_qr_fallback_after_rk001:
+    name: RK001 后允许二维码兜底
+    description: 是否在 RK001 冷却期间仍允许切换到二维码登录。默认关闭，仅在准备扫码时临时开启。
+  qr_code_login_wait_count:
+    name: 二维码登录等待次数
+    description: 每张二维码的最大等待轮询次数，每次间隔 10 秒，默认 7 次，可设置 1–60 次。
+  qr_code_login_refresh_limit:
+    name: 二维码自动刷新次数
+    description: 二维码过期或等待超时后的最大自动刷新次数，默认 1 次，可设置 0–5 次。
+  trace_retention_days:
+    name: 页面追踪保留天数
+    description: 页面截图、错误快照和验证码调试图片的保留天数，默认 7 天，可设置 1–30 天，过期自动清理。
+  page_trace_mode:
+    name: 页面追踪模式
+    description: errors 仅保存失败现场，all 保存每个关键步骤，off 完全关闭。默认 errors。
+  browser_profile_cache_max_mb:
+    name: 浏览器缓存上限
+    description: Chromium profile 缓存上限，默认 128 MB，可设置 0–1024 MB，0 表示不清理。清理缓存不会影响 Cookie 和登录状态。

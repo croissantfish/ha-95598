@@ -235,17 +235,16 @@ def create_chromium_driver(driver_wait_time: int, *, _force_ephemeral: bool = Fa
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False,
     }
-    if use_persistent_profile:
-        # Debian Chromium otherwise opens its network-backed default new-tab
-        # page, which blocks the first CDP command when that page is unreachable.
-        prefs.update(
-            {
-                "homepage": "about:blank",
-                "homepage_is_newtabpage": False,
-                "session.restore_on_startup": 4,
-                "session.startup_urls": ["data:,"],
-            }
-        )
+    # Debian Chromium otherwise opens its network-backed default new-tab
+    # page, which blocks the first CDP command when that page is unreachable.
+    prefs.update(
+        {
+            "homepage": "about:blank",
+            "homepage_is_newtabpage": False,
+            "session.restore_on_startup": 4,
+            "session.startup_urls": ["data:,"],
+        }
+    )
     chrome_options.add_experimental_option("prefs", prefs)
 
     if defaults["mobile"]:

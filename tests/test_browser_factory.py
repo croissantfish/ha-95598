@@ -206,8 +206,12 @@ def test_persistent_profile_failure_retries_with_ephemeral_profile(monkeypatch, 
     assert services[0].stopped is True
     assert any(argument.startswith("--user-data-dir=") for argument in drivers[0].options.arguments)
     assert not any(argument.startswith("--user-data-dir=") for argument in drivers[1].options.arguments)
-    assert drivers[0].options.experimental_options["prefs"]["session.startup_urls"] == ["data:,"]
-    assert "session.startup_urls" not in drivers[1].options.experimental_options["prefs"]
+    for driver in drivers:
+        prefs = driver.options.experimental_options["prefs"]
+        assert prefs["homepage"] == "about:blank"
+        assert prefs["homepage_is_newtabpage"] is False
+        assert prefs["session.restore_on_startup"] == 4
+        assert prefs["session.startup_urls"] == ["data:,"]
 
     browser_factory.create_chromium_driver(1)
     assert not any(argument.startswith("--user-data-dir=") for argument in drivers[2].options.arguments)
