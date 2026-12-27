@@ -21,7 +21,7 @@ https://github.com/croissantfish/ha-95598
 4. 在 `配置` 页面填写账号、密码和 MQTT 信息。
 5. 启动应用，查看日志确认运行状态。
 
-Supervisor 会在设备上现场构建镜像，不需要拉取上游应用镜像。首次安装和每次版本更新需要下载 Debian 软件包及 Python 依赖，在树莓派上会比拉取预构建镜像耗时更长。Debian 和 PyPI 软件源默认使用教育网联合镜像，APT 和 pip 下载内容通过 BuildKit 缓存复用。
+Supervisor 会在设备上现场构建镜像，不需要拉取上游应用镜像。首次安装和每次版本更新需要下载 Debian 软件包及 Python 依赖，在树莓派上会比拉取预构建镜像耗时更长。Debian 和 PyPI 软件源默认使用中科大镜像，APT 和 pip 下载内容通过 BuildKit 缓存复用。
 
 ## 运行方式
 

@@ -1,5 +1,11 @@
 # 更新日志
 
+## 0.1.8.10
+
+- Debian 和 PyPI 软件源切换为中科大固定镜像，移除 APT mirror+ 镜像列表依赖。
+- 修复 APT 配置的 Dockerfile 解析问题。
+- 更新 Python 依赖，NumPy 和 OpenCV 使用支持 Python 3.15 的预编译包。
+
 ## 0.1.7.9
 
 - 基础镜像升级为 Python 3.15 和 Debian Trixie。

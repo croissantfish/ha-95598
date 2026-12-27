@@ -11,7 +11,7 @@ ENV BROWSER_HEADLESS=true
 ENV BROWSER_DISABLE_SANDBOX=false
 
 ARG BUILD_VERSION=dev
-ARG PIP_INDEX_URL=https://mirrors.cernet.edu.cn/pypi/web/simple
+ARG PIP_INDEX_URL=https://mirrors.ustc.edu.cn/pypi/simple
 ENV VERSION=${BUILD_VERSION}
 
 WORKDIR /app
@@ -23,25 +23,25 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
         printf '%s\n' \
             'Types: deb' \
-            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian' \
+            'URIs: https://mirrors.ustc.edu.cn/debian' \
             'Suites: trixie trixie-updates trixie-backports' \
             'Components: main contrib non-free non-free-firmware' \
             'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
             '' \
             'Types: deb-src' \
-            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian' \
+            'URIs: https://mirrors.ustc.edu.cn/debian' \
             'Suites: trixie trixie-updates trixie-backports' \
             'Components: main contrib non-free non-free-firmware' \
             'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
             '' \
             'Types: deb' \
-            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security' \
+            'URIs: https://mirrors.ustc.edu.cn/debian-security' \
             'Suites: trixie-security' \
             'Components: main contrib non-free non-free-firmware' \
             'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
             '' \
             'Types: deb-src' \
-            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security' \
+            'URIs: https://mirrors.ustc.edu.cn/debian-security' \
             'Suites: trixie-security' \
             'Components: main contrib non-free non-free-firmware' \
             'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
@@ -49,14 +49,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         : > /etc/apt/sources.list; \
     else \
         printf '%s\n' \
-            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware' \
-            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware' \
-            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware' \
-            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware' \
-            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware' \
-            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware' \
-            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware' \
-            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware' \
+            'deb https://mirrors.ustc.edu.cn/debian trixie main contrib non-free non-free-firmware' \
+            'deb-src https://mirrors.ustc.edu.cn/debian trixie main contrib non-free non-free-firmware' \
+            'deb https://mirrors.ustc.edu.cn/debian trixie-updates main contrib non-free non-free-firmware' \
+            'deb-src https://mirrors.ustc.edu.cn/debian trixie-updates main contrib non-free non-free-firmware' \
+            'deb https://mirrors.ustc.edu.cn/debian trixie-backports main contrib non-free non-free-firmware' \
+            'deb-src https://mirrors.ustc.edu.cn/debian trixie-backports main contrib non-free non-free-firmware' \
+            'deb https://mirrors.ustc.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware' \
+            'deb-src https://mirrors.ustc.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware' \
             > /etc/apt/sources.list; \
     fi; \
     apt-get --allow-releaseinfo-change update; \
