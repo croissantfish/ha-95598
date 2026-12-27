@@ -21,41 +21,43 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     set -eux; \
     rm -f /etc/apt/apt.conf.d/docker-clean; \
     if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
-        printf '%s' 'Types: deb
-URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
-Suites: trixie trixie-updates trixie-backports
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-
-Types: deb-src
-URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian
-Suites: trixie trixie-updates trixie-backports
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-
-Types: deb
-URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security
-Suites: trixie-security
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-
-Types: deb-src
-URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security
-Suites: trixie-security
-Components: main contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-' > /etc/apt/sources.list.d/debian.sources; \
+        printf '%s\n' \
+            'Types: deb' \
+            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian' \
+            'Suites: trixie trixie-updates trixie-backports' \
+            'Components: main contrib non-free non-free-firmware' \
+            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+            '' \
+            'Types: deb-src' \
+            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian' \
+            'Suites: trixie trixie-updates trixie-backports' \
+            'Components: main contrib non-free non-free-firmware' \
+            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+            '' \
+            'Types: deb' \
+            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security' \
+            'Suites: trixie-security' \
+            'Components: main contrib non-free non-free-firmware' \
+            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+            '' \
+            'Types: deb-src' \
+            'URIs: mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security' \
+            'Suites: trixie-security' \
+            'Components: main contrib non-free non-free-firmware' \
+            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+            > /etc/apt/sources.list.d/debian.sources; \
         : > /etc/apt/sources.list; \
     else \
-        printf '%s' 'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware
-deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware
-deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware
-deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware
-deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware
-deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware
-deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware
-deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware
-' > /etc/apt/sources.list; \
+        printf '%s\n' \
+            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware' \
+            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie main contrib non-free non-free-firmware' \
+            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware' \
+            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-updates main contrib non-free non-free-firmware' \
+            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware' \
+            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian trixie-backports main contrib non-free non-free-firmware' \
+            'deb mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware' \
+            'deb-src mirror+https://mirrors.cernet.edu.cn/api/apt/mirrorlist/debian-security trixie-security main contrib non-free non-free-firmware' \
+            > /etc/apt/sources.list; \
     fi; \
     apt-get --allow-releaseinfo-change update; \
     apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk gosu tzdata; \
