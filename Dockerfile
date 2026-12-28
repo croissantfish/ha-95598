@@ -21,8 +21,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     set -eux; \
     rm -f /etc/apt/apt.conf.d/docker-clean; \
     sed -i \
-        -e 's|http://deb.debian.org|http://mirrors.ustc.edu.cn|g' \
-        -e 's|http://security.debian.org|http://mirrors.ustc.edu.cn|g' \
+        -e 's|http://deb.debian.org|https://mirrors.ustc.edu.cn|g' \
+        -e 's|http://security.debian.org|https://mirrors.ustc.edu.cn|g' \
         /etc/apt/sources.list.d/debian.sources; \
     apt-get --allow-releaseinfo-change update; \
     apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk tzdata; \
