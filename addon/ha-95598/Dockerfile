@@ -20,45 +20,10 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     set -eux; \
     rm -f /etc/apt/apt.conf.d/docker-clean; \
-    if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
-        printf '%s\n' \
-            'Types: deb' \
-            'URIs: http://mirrors.ustc.edu.cn/debian' \
-            'Suites: trixie trixie-updates trixie-backports' \
-            'Components: main contrib non-free non-free-firmware' \
-            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
-            '' \
-            'Types: deb-src' \
-            'URIs: http://mirrors.ustc.edu.cn/debian' \
-            'Suites: trixie trixie-updates trixie-backports' \
-            'Components: main contrib non-free non-free-firmware' \
-            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
-            '' \
-            'Types: deb' \
-            'URIs: http://mirrors.ustc.edu.cn/debian-security' \
-            'Suites: trixie-security' \
-            'Components: main contrib non-free non-free-firmware' \
-            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
-            '' \
-            'Types: deb-src' \
-            'URIs: http://mirrors.ustc.edu.cn/debian-security' \
-            'Suites: trixie-security' \
-            'Components: main contrib non-free non-free-firmware' \
-            'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
-            > /etc/apt/sources.list.d/debian.sources; \
-        : > /etc/apt/sources.list; \
-    else \
-        printf '%s\n' \
-            'deb http://mirrors.ustc.edu.cn/debian trixie main contrib non-free non-free-firmware' \
-            'deb-src http://mirrors.ustc.edu.cn/debian trixie main contrib non-free non-free-firmware' \
-            'deb http://mirrors.ustc.edu.cn/debian trixie-updates main contrib non-free non-free-firmware' \
-            'deb-src http://mirrors.ustc.edu.cn/debian trixie-updates main contrib non-free non-free-firmware' \
-            'deb http://mirrors.ustc.edu.cn/debian trixie-backports main contrib non-free non-free-firmware' \
-            'deb-src http://mirrors.ustc.edu.cn/debian trixie-backports main contrib non-free non-free-firmware' \
-            'deb http://mirrors.ustc.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware' \
-            'deb-src http://mirrors.ustc.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware' \
-            > /etc/apt/sources.list; \
-    fi; \
+    sed -i \
+        -e 's|http://deb.debian.org|http://mirrors.ustc.edu.cn|g' \
+        -e 's|http://security.debian.org|http://mirrors.ustc.edu.cn|g' \
+        /etc/apt/sources.list.d/debian.sources; \
     apt-get --allow-releaseinfo-change update; \
     apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk gosu tzdata; \
     ln -snf /usr/share/zoneinfo/$TZ /etc/localtime; \
